@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: energy-mqtt-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - energy-network
+
+  simulator:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    container_name: energy-simulator
+    environment:
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - SIM_INTERVAL=300000
+    depends_on:
+      - mosquitto
+    networks:
+      - energy-network
+    volumes:
+      - ./simulator/data:/app/data
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: energy-gateway
+    environment:
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - ROFL_API_URL=${ROFL_API_URL:-http://localhost:8080}
+    depends_on:
+      - mosquitto
+    ports:
+      - "3001:3001"
+    networks:
+      - energy-network
+
+networks:
+  energy-network:
+    driver: bridge
+

@@ -1,0 +1,24 @@
+{
+  "name": "rofl-api",
+  "version": "1.0.0",
+  "description": "ROFL API Service for Privacy-Preserving Energy Metering",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "typescript": "^5.7.2",
+    "ts-node": "^10.9.2"
+  }
+}
+

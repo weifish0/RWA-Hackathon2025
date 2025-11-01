@@ -1,0 +1,20 @@
+{
+  "name": "zircuit-contracts",
+  "version": "1.0.0",
+  "description": "Zircuit contracts with Gud Trading Engine integration",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:zircuit": "hardhat run scripts/deploy.js --network zircuit",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.2.0",
+    "hardhat": "^2.22.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^22.10.5"
+  }
+}
+

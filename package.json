@@ -1,0 +1,31 @@
+{
+  "name": "green-energy-p2p-platform",
+  "version": "1.0.0",
+  "description": "P2P Clean Energy Trading Platform based on Blockchain and IoT",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "iot/simulator",
+    "iot/gateway",
+    "rofl/api",
+    "celo/frontend"
+  ],
+  "scripts": {
+    "setup": "npm install",
+    "docker:up": "cd iot && docker compose up -d",
+    "docker:down": "cd iot && docker compose down"
+  },
+  "keywords": [
+    "blockchain",
+    "sui",
+    "zircuit",
+    "celo",
+    "oasis",
+    "rwa",
+    "energy",
+    "iot"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

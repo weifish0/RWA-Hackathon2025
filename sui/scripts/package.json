@@ -1,0 +1,23 @@
+{
+  "name": "sui-relayer",
+  "version": "1.0.0",
+  "description": "Relayer service for Sui blockchain integration",
+  "type": "module",
+  "main": "relayer.ts",
+  "scripts": {
+    "start": "ts-node --esm relayer.ts",
+    "finalize": "ts-node --esm finalize_registration.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@mysten/sui.js": "^0.52.0",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2",
+    "ts-node": "^10.9.2"
+  }
+}
+

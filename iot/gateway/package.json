@@ -1,0 +1,24 @@
+{
+  "name": "energy-gateway",
+  "version": "1.0.0",
+  "description": "Gateway service that forwards IoT data to ROFL API",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.0",
+    "axios": "^1.7.9",
+    "express": "^4.21.2",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/express": "^5.0.0",
+    "typescript": "^5.7.2",
+    "ts-node": "^10.9.2"
+  }
+}
+

@@ -1,0 +1,14 @@
+[package]
+name = "GreenEnergy"
+version = "1.0.0"
+edition = "2024.beta"
+
+[addresses]
+green_energy = "0x0"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/mainnet" }
+DeepBook = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/deepbook", rev = "framework/mainnet" }
+
+[dev-dependencies]
+

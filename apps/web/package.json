@@ -1,0 +1,37 @@
+{
+  "name": "green-energy-web-app",
+  "version": "1.0.0",
+  "description": "Main web application for P2P Energy Trading Platform",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "next": "^15.1.5",
+    "@mysten/dapp-kit": "^0.7.0",
+    "@mysten/sui.js": "^0.52.0",
+    "@mysten/wallet-kit": "^0.7.0",
+    "wagmi": "^2.15.7",
+    "viem": "^2.23.4",
+    "@tanstack/react-query": "^5.62.11",
+    "axios": "^1.7.9",
+    "recharts": "^2.15.1",
+    "tailwindcss": "^3.4.17",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.2",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "^15.1.5"
+  }
+}
+
