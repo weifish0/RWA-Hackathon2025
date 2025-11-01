@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useCurrentWallet } from '@mysten/dapp-kit';
+import { useAccount } from 'wagmi';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface MeterData {
@@ -13,7 +13,7 @@ interface MeterData {
 }
 
 export default function Dashboard() {
-  const { currentWallet } = useCurrentWallet();
+  const { address } = useAccount();
   const [data, setData] = useState<MeterData[]>([]);
   const [loading, setLoading] = useState(true);
   const [summary, setSummary] = useState({
@@ -65,7 +65,7 @@ export default function Dashboard() {
     fetchData();
     const interval = setInterval(fetchData, 60000); // 每分鐘更新（demo 模式）
     return () => clearInterval(interval);
-  }, [currentWallet]);
+  }, [address]);
 
   if (loading) {
     return (
@@ -186,7 +186,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-semibold text-gray-600 mb-1">Energy Credit 餘額</p>
-            {currentWallet ? (
+            {address ? (
               <>
                 <p className="text-3xl font-bold text-energy-600 mb-1">
                   {summary.totalNetFlow >= 0 ? summary.totalNetFlow.toFixed(2) : '0.00'} <span className="text-lg text-gray-500">kWh</span>

@@ -6,6 +6,7 @@ import { getFullnodeUrl } from '@mysten/sui.js/client';
 import { WagmiProvider } from 'wagmi';
 import { createConfig, http } from 'wagmi';
 import { celoAlfajores } from 'wagmi/chains';
+import { injected, metaMask } from 'wagmi/connectors';
 import { useState, useEffect, useMemo } from 'react';
 
 // 創建 Sui 的 QueryClient
@@ -31,8 +32,16 @@ const wagmiConfig = createConfig({
   transports: {
     [celoAlfajores.id]: http(),
   },
-  // Demo 模式不需要真實的 connectors
-  connectors: [],
+  // 使用 MetaMask 連接器
+  connectors: [
+    injected(),
+    metaMask({
+      dappMetadata: {
+        name: '綠能共享平台',
+        url: typeof window !== 'undefined' ? window.location.origin : '',
+      },
+    }),
+  ],
 });
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -67,7 +76,27 @@ export function Providers({ children }: { children: React.ReactNode }) {
         defaultNetwork={suiNetwork}
         queryClient={suiQueryClient}
       >
-        <WalletProvider autoConnect={false}>
+        <WalletProvider 
+          autoConnect={false}
+          // 啟用所有可用的錢包，包括標準錢包
+          enableUnsafeBurner={false}
+          // 添加調試信息
+          onConnectError={(error) => {
+            console.error('Wallet connection error:', error);
+            console.error('Error details:', {
+              message: error.message,
+              name: error.name,
+              stack: error.stack,
+            });
+          }}
+          // 連接成功回調
+          onConnectSuccess={(wallet) => {
+            console.log('✅ 錢包連接成功:', {
+              name: wallet.name,
+              accounts: wallet.accounts,
+            });
+          }}
+        >
           <QueryClientProvider client={wagmiQueryClient}>
             <WagmiProvider config={wagmiConfig}>
               {children}

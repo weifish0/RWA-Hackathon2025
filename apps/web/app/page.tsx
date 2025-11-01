@@ -1,13 +1,14 @@
 'use client';
 
-import { useCurrentWallet, ConnectButton } from '@mysten/dapp-kit';
 import Link from 'next/link';
+import { useAccount } from 'wagmi';
 import Dashboard from '@/components/Dashboard';
 import TradingMarket from '@/components/TradingMarket';
 import SelfOnchainFlow from '@/components/SelfOnchainFlow';
+import CustomConnectButton from '@/components/CustomConnectButton';
 
 export default function Home() {
-  const { currentWallet, isConnected } = useCurrentWallet();
+  const { address, isConnected } = useAccount();
 
   return (
     <main className="min-h-screen p-6 md:p-8 lg:p-12 relative">
@@ -38,18 +39,18 @@ export default function Home() {
                     <span>✅</span> 已連接錢包
                   </p>
                   <p className="text-sm text-gray-600 font-mono mt-1">
-                    {currentWallet?.address?.substring(0, 12)}...{currentWallet?.address?.substring(currentWallet.address.length - 8)}
+                    {address?.substring(0, 12)}...{address?.substring(address.length - 8)}
                   </p>
                 </div>
               ) : (
-                <p className="text-amber-800 font-medium">請連接 Sui 錢包以開始使用</p>
+                <p className="text-amber-800 font-medium">請連接 MetaMask 錢包以開始使用</p>
               )}
             </div>
             <div className="flex items-center gap-3">
               {isConnected && (
                 <span className="badge-success">已就緒</span>
               )}
-              <ConnectButton />
+              <CustomConnectButton />
             </div>
           </div>
         </div>
@@ -116,6 +117,7 @@ export default function Home() {
           <span>文件</span>
         </Link>
       </nav>
+
     </main>
   );
 }

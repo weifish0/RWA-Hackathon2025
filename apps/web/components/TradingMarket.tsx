@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { useCurrentWallet } from '@mysten/dapp-kit';
+import { useAccount } from 'wagmi';
 
 export default function TradingMarket() {
-  const { isConnected } = useCurrentWallet();
+  const { isConnected } = useAccount();
   const [orderType, setOrderType] = useState<'buy' | 'sell'>('sell');
   const [amount, setAmount] = useState('');
   const [price, setPrice] = useState('');
