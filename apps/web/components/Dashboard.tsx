@@ -21,16 +21,43 @@ export default function Dashboard() {
     totalConsumption: 0,
     totalNetFlow: 0,
   });
+  const [updateTrigger, setUpdateTrigger] = useState(0); // 觸發動畫
 
-  // 模擬數據生成函數
-  const generateMockData = () => {
+  // 模擬數據生成函數 - 添加平滑變化
+  const generateMockData = (previousData?: MeterData[]) => {
+    // 如果有舊數據，基於舊數據進行小幅變化，使變化更平滑
+    if (previousData && previousData.length > 0) {
+      return previousData.map((oldData, i) => {
+        // 最新的數據點變化更大，舊的數據點變化較小
+        const changeFactor = i === previousData.length - 1 ? 0.3 : 0.1;
+        const production = Math.max(0.5, oldData.production + (Math.random() - 0.5) * changeFactor * 2);
+        const consumption = Math.max(0.3, oldData.consumption + (Math.random() - 0.5) * changeFactor * 1.5);
+        const netFlow = production - consumption;
+        
+        return {
+          meterId: 'METER-0001',
+          timestamp: Date.now() - (previousData.length - 1 - i) * 3600000,
+          production: Number(production.toFixed(2)),
+          consumption: Number(consumption.toFixed(2)),
+          netFlow: Number(netFlow.toFixed(2)),
+        };
+      });
+    }
+
+    // 初始數據生成
     const mockData: MeterData[] = Array.from({ length: 24 }, (_, i) => ({
       meterId: 'METER-0001',
       timestamp: Date.now() - (24 - i) * 3600000,
       production: 2 + Math.random() * 2,
       consumption: 1 + Math.random() * 1.5,
       netFlow: 0,
-    })).map(d => ({ ...d, netFlow: d.production - d.consumption }));
+    })).map(d => ({ 
+      ...d, 
+      netFlow: d.production - d.consumption,
+      production: Number(d.production.toFixed(2)),
+      consumption: Number(d.consumption.toFixed(2)),
+      netFlow: Number((d.production - d.consumption).toFixed(2)),
+    }));
 
     return mockData;
   };
@@ -38,32 +65,31 @@ export default function Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // 模擬數據（不依賴真實後端）
-        const mockData = generateMockData();
-
-        setData(mockData);
-        setSummary({
-          totalProduction: mockData.reduce((sum, d) => sum + d.production, 0),
-          totalConsumption: mockData.reduce((sum, d) => sum + d.consumption, 0),
-          totalNetFlow: mockData.reduce((sum, d) => sum + d.netFlow, 0),
+        // 使用函數式更新，保留舊數據以實現平滑變化
+        setData(prevData => {
+          const mockData = generateMockData(prevData.length > 0 ? prevData : undefined);
+          
+          setSummary({
+            totalProduction: mockData.reduce((sum, d) => sum + d.production, 0),
+            totalConsumption: mockData.reduce((sum, d) => sum + d.consumption, 0),
+            totalNetFlow: mockData.reduce((sum, d) => sum + d.netFlow, 0),
+          });
+          
+          // 觸發更新動畫
+          setUpdateTrigger(prev => prev + 1);
+          
+          return mockData;
         });
       } catch (error) {
         console.error('Failed to generate data:', error);
-        // 即使出錯也顯示模擬數據
-        const mockData = generateMockData();
-        setData(mockData);
-        setSummary({
-          totalProduction: mockData.reduce((sum, d) => sum + d.production, 0),
-          totalConsumption: mockData.reduce((sum, d) => sum + d.consumption, 0),
-          totalNetFlow: mockData.reduce((sum, d) => sum + d.netFlow, 0),
-        });
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-    const interval = setInterval(fetchData, 60000); // 每分鐘更新（demo 模式）
+    // 每 3 秒更新一次，讓數據實時跳動
+    const interval = setInterval(fetchData, 3000);
     return () => clearInterval(interval);
   }, [address]);
 
@@ -94,7 +120,10 @@ export default function Dashboard() {
             <p className="text-sm font-semibold text-gray-600 uppercase tracking-wide">總發電量</p>
             <span className="text-2xl">🌞</span>
           </div>
-          <p className="text-3xl font-bold text-energy-600 mb-1">
+          <p 
+            key={`production-${updateTrigger}`}
+            className="text-3xl font-bold text-energy-600 mb-1 transition-all duration-500 number-pulse"
+          >
             {summary.totalProduction.toFixed(2)}
           </p>
           <p className="text-xs text-gray-500">kWh</p>
@@ -104,7 +133,10 @@ export default function Dashboard() {
             <p className="text-sm font-semibold text-gray-600 uppercase tracking-wide">總用電量</p>
             <span className="text-2xl">🔌</span>
           </div>
-          <p className="text-3xl font-bold text-sky-600 mb-1">
+          <p 
+            key={`consumption-${updateTrigger}`}
+            className="text-3xl font-bold text-sky-600 mb-1 transition-all duration-500 number-pulse"
+          >
             {summary.totalConsumption.toFixed(2)}
           </p>
           <p className="text-xs text-gray-500">kWh</p>
@@ -114,7 +146,10 @@ export default function Dashboard() {
             <p className="text-sm font-semibold text-gray-600 uppercase tracking-wide">淨流量</p>
             <span className="text-2xl">{summary.totalNetFlow >= 0 ? '⚡' : '⚠️'}</span>
           </div>
-          <p className={`text-3xl font-bold mb-1 ${summary.totalNetFlow >= 0 ? 'text-amber-600' : 'text-red-600'}`}>
+          <p 
+            key={`netflow-${updateTrigger}`}
+            className={`text-3xl font-bold mb-1 transition-all duration-500 number-pulse ${summary.totalNetFlow >= 0 ? 'text-amber-600' : 'text-red-600'}`}
+          >
             {summary.totalNetFlow >= 0 ? '+' : ''}{summary.totalNetFlow.toFixed(2)}
           </p>
           <p className="text-xs text-gray-500">kWh</p>
@@ -188,7 +223,10 @@ export default function Dashboard() {
             <p className="text-sm font-semibold text-gray-600 mb-1">Energy Credit 餘額</p>
             {address ? (
               <>
-                <p className="text-3xl font-bold text-energy-600 mb-1">
+                <p 
+                  key={`balance-${updateTrigger}`}
+                  className="text-3xl font-bold text-energy-600 mb-1 transition-all duration-500 number-pulse"
+                >
                   {summary.totalNetFlow >= 0 ? summary.totalNetFlow.toFixed(2) : '0.00'} <span className="text-lg text-gray-500">kWh</span>
                 </p>
                 <p className="text-xs text-energy-600 flex items-center gap-1">

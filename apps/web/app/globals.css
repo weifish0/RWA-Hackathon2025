@@ -149,3 +149,37 @@
   }
 }
 
+/* 數字跳動動畫 */
+@keyframes number-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.number-pulse {
+  animation: number-pulse 0.3s ease-in-out;
+}
+
+/* 數據更新閃爍效果 */
+@keyframes data-update {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(34, 197, 94, 0.1);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.data-updating {
+  animation: data-update 1s ease-in-out;
+}
+

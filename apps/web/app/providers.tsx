@@ -7,7 +7,7 @@ import { WagmiProvider } from 'wagmi';
 import { createConfig, http } from 'wagmi';
 import { celoAlfajores } from 'wagmi/chains';
 import { injected, metaMask } from 'wagmi/connectors';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 
 // 創建 Sui 的 QueryClient
 const suiQueryClient = new QueryClient({
@@ -74,28 +74,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
           mainnet: { url: getFullnodeUrl('mainnet') },
         }}
         defaultNetwork={suiNetwork}
-        queryClient={suiQueryClient}
       >
         <WalletProvider 
           autoConnect={false}
-          // 啟用所有可用的錢包，包括標準錢包
           enableUnsafeBurner={false}
-          // 添加調試信息
-          onConnectError={(error) => {
-            console.error('Wallet connection error:', error);
-            console.error('Error details:', {
-              message: error.message,
-              name: error.name,
-              stack: error.stack,
-            });
-          }}
-          // 連接成功回調
-          onConnectSuccess={(wallet) => {
-            console.log('✅ 錢包連接成功:', {
-              name: wallet.name,
-              accounts: wallet.accounts,
-            });
-          }}
         >
           <QueryClientProvider client={wagmiQueryClient}>
             <WagmiProvider config={wagmiConfig}>
