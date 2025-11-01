@@ -51,13 +51,16 @@ export default function Dashboard() {
       production: 2 + Math.random() * 2,
       consumption: 1 + Math.random() * 1.5,
       netFlow: 0,
-    })).map(d => ({ 
-      ...d, 
-      netFlow: d.production - d.consumption,
-      production: Number(d.production.toFixed(2)),
-      consumption: Number(d.consumption.toFixed(2)),
-      netFlow: Number((d.production - d.consumption).toFixed(2)),
-    }));
+    })).map(d => {
+      const production = Number(d.production.toFixed(2));
+      const consumption = Number(d.consumption.toFixed(2));
+      return {
+        ...d,
+        production,
+        consumption,
+        netFlow: Number((production - consumption).toFixed(2)),
+      };
+    });
 
     return mockData;
   };
